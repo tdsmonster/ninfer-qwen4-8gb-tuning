@@ -1,0 +1,40 @@
+[
+ {
+  "name": "int8",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ini"
+  ],
+  "decodes": 3
+ },
+ {
+  "name": "idxint8",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ini",
+   "--qsa-indexer-dtype",
+   "int8"
+  ],
+  "decodes": 3
+ },
+ {
+  "name": "idxbf16",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ini",
+   "--qsa-indexer-dtype",
+   "bf16"
+  ],
+  "decodes": 3
+ },
+ {
+  "name": "rk4v4",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ini",
+   "--kv-dtype",
+   "rk4v4"
+  ],
+  "decodes": 3
+ }
+]

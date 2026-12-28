@@ -1,0 +1,18 @@
+[
+ {
+  "name": "xxsu",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k-xxsu.ini"
+  ],
+  "out": "results/xxsu_int8_nothink.json"
+ },
+ {
+  "name": "iq2s",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k-iq2s.ini"
+  ],
+  "out": "results/iq2s_int8_nothink.json"
+ }
+]

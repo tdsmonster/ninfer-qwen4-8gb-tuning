@@ -1,0 +1,64 @@
+[
+ {
+  "name": "ppl128-int8",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ppl.ini"
+  ],
+  "corpus": "eval/corpora/longctx-128k/manifest.json",
+  "extra": [
+   "--context",
+   "131072",
+   "--stride",
+   "65536"
+  ]
+ },
+ {
+  "name": "ppl128-idxint8",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ppl.ini",
+   "--qsa-indexer-dtype",
+   "int8"
+  ],
+  "corpus": "eval/corpora/longctx-128k/manifest.json",
+  "extra": [
+   "--context",
+   "131072",
+   "--stride",
+   "65536"
+  ]
+ },
+ {
+  "name": "ppl128-idxbf16",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ppl.ini",
+   "--qsa-indexer-dtype",
+   "bf16"
+  ],
+  "corpus": "eval/corpora/longctx-128k/manifest.json",
+  "extra": [
+   "--context",
+   "131072",
+   "--stride",
+   "65536"
+  ]
+ },
+ {
+  "name": "ppl128-rk4v4",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ppl.ini",
+   "--kv-dtype",
+   "rk4v4"
+  ],
+  "corpus": "eval/corpora/longctx-128k/manifest.json",
+  "extra": [
+   "--context",
+   "131072",
+   "--stride",
+   "65536"
+  ]
+ }
+]

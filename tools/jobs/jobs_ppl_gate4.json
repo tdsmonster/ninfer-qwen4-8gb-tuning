@@ -1,0 +1,28 @@
+[
+ {
+  "name": "gate-steady-rb0.1",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ppl.ini",
+   "--expert-route-bias",
+   "0.1"
+  ],
+  "corpus": "eval/corpora/perplexity-heldout-2026-09/manifest-gate-zh-code.json",
+  "extra": [
+   "--quick"
+  ]
+ },
+ {
+  "name": "gate-steady-rb0.3",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ppl.ini",
+   "--expert-route-bias",
+   "0.3"
+  ],
+  "corpus": "eval/corpora/perplexity-heldout-2026-09/manifest-gate-zh-code.json",
+  "extra": [
+   "--quick"
+  ]
+ }
+]

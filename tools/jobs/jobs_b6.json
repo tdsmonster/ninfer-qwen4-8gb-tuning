@@ -1,0 +1,178 @@
+[
+ {
+  "name": "b6-xxsu-1",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-xxsu.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b6-iq3s-2",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b6-iq2s-3",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-iq2s.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b6-q8t-4",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-q8t.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b6-xxsu-5",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-xxsu.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b6-iq3s-6",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b6-iq2s-7",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-iq2s.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b6-q8t-8",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-q8t.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ }
+]

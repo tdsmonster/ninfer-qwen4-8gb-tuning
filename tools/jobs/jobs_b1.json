@@ -1,0 +1,344 @@
+[
+ {
+  "name": "b1-base",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-dflash2-4",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "4",
+   "--draft-min-p",
+   "0.7"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-dflash2-6",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "6",
+   "--draft-min-p",
+   "0.6"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-mtp-adaptive",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--adaptive-mtp"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-mtp-7",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "mtp",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.9"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-spec-none",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "none"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-cache-1024",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--expert-cache-mib",
+   "1024"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-cache-1792",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--expert-cache-mib",
+   "1792"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-cache-adaptive",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--expert-cache-adaptive"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-kv-rk4v4",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--kv-dtype",
+   "rk4v4"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-ctx16k",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--max-context",
+   "16384",
+   "--kv-capacity",
+   "16384"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-ctx8k",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--max-context",
+   "8192",
+   "--kv-capacity",
+   "8192"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-chunk512",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--prefill-chunk",
+   "512"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-chunk2048",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--prefill-chunk",
+   "2048"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-threads8",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--expert-cpu-threads",
+   "8"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-threads16",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--expert-cpu-threads",
+   "16"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-no-cublas",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--no-prefill-cublas"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-no-gdnfp16",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--no-gdn-state-fp16"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-fastprefill",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--fast-prefill-kernel"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-mlpa8",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--mlp-a8-decode"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b1-base-end",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ }
+]

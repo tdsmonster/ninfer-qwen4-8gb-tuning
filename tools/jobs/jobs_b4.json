@@ -1,0 +1,260 @@
+[
+ {
+  "name": "b4-base-a",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-c256-a",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "256"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-c512-a",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "512"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-rk4v4-a",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--kv-dtype",
+   "rk4v4"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-c128-a",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-base-b",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-c256-b",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "256"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-c512-b",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "512"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-rk4v4-b",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--kv-dtype",
+   "rk4v4"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-c128-b",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "128"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-base-c",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ },
+ {
+  "name": "b4-c256-c",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-a.ini",
+   "--spec",
+   "dflash2",
+   "--draft-tokens",
+   "7",
+   "--draft-min-p",
+   "0.6",
+   "--prefill-chunk",
+   "256"
+  ],
+  "prompts": [
+   "code",
+   "zh_chat",
+   "digits"
+  ],
+  "repeat": 3,
+  "max_tokens": 512
+ }
+]

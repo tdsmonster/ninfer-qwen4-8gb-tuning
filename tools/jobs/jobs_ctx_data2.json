@@ -1,0 +1,28 @@
+[
+ {
+  "name": "d2-iq3s-idxint8",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k.ini",
+   "--qsa-indexer-dtype",
+   "int8"
+  ],
+  "out": "results/iq3s_idxint8_data2.json",
+  "extra_ctx": [
+   "--data-dir",
+   "data2"
+  ]
+ },
+ {
+  "name": "d2-quasar",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k-quasar.ini"
+  ],
+  "out": "results/quasar_data2.json",
+  "extra_ctx": [
+   "--data-dir",
+   "data2"
+  ]
+ }
+]
