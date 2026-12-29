@@ -42,6 +42,10 @@ tools/      测速、扫描、PPL、长上下文（needle）测试脚本；jobs 
 docs/       部署方案、调优思路、结果数据、换设备指南
 ```
 
+**模型工件（Heretic v3 的 NInfer 转换件，我们本地转的）已上传 Hugging Face：**
+[monster924/Qwen4-35B-A3B-Heretic-v3-NInfer-v3](https://huggingface.co/monster924/Qwen4-35B-A3B-Heretic-v3-NInfer-v3)
+（16.32 GiB 主文件 + 10.73 GiB ngram 表，Apache-2.0；model card 里有免责声明与"仅我们这台机器的实测"口径，调试细节见 [docs/heretic-v3-speedup.md](docs/heretic-v3-speedup.md)）。
+
 ## 快速开始
 
 1. 到 [NInfer-all](https://github.com/iamwavecut/ninfer-all) releases 下载 Windows CUDA 13.4 包（含 sm_120a），解压到例如 `D:\ninfer-all\`

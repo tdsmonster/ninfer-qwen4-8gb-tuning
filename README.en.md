@@ -42,6 +42,10 @@ tools/      benchmark, sweep, PPL and long-context (needle) tooling + jobs + pro
 docs/       deployment, tuning playbook, results, adapting to your device
 ```
 
+**Model artifact (our local NInfer conversion of Heretic v3) is on Hugging Face:**
+[monster924/Qwen4-35B-A3B-Heretic-v3-NInfer-v3](https://huggingface.co/monster924/Qwen4-35B-A3B-Heretic-v3-NInfer-v3)
+(16.32 GiB main + 10.73 GiB ngram table, Apache-2.0; the model card carries the disclaimers and the "our-machine-only" measurement scope; tuning details in [docs/heretic-v3-speedup.md](docs/heretic-v3-speedup.md)).
+
 ## Quick start
 
 1. Download the Windows CUDA 13.4 build (with sm_120a) of [NInfer-all](https://github.com/iamwavecut/ninfer-all) releases; extract to e.g. `D:\ninfer-all\`
