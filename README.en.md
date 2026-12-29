@@ -17,6 +17,7 @@ Deployment configs, tuning notes, tools and measured numbers for running **Qwen4
 | 128K full window test | 128,676 tokens (98.2% of 131,072) | prefill 46.2 s |
 | 128K recall | needle, 10 questions × 2 seeds | 19/20 for the recommended profile; 20/20 with QUASAR |
 | 128K quality | PPL on 118,841 tokens | NLL 1.8756 (IQ3_S baseline 1.8754) |
+| Heretic v3 · 128K decode | `configs/qwen4-8gb-heretic3-128k.ini` (engine 2026-12-28.13) | 85.4 tok/s (same-engine original 76.6); see [docs/heretic-v3-speedup.md](docs/heretic-v3-speedup.md) |
 
 Full tables: [docs/results.md](docs/results.md).
 

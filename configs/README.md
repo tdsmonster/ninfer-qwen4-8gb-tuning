@@ -14,6 +14,14 @@ ini 文件直接抄进 `<engine_dir>\configs\`；相对路径（`models/...`）�
 | `qwen4-8gb-128k-quasar.ini` | 128K | 质量优先：QUASAR IQ2_S（NLL 1.8153、needle 10/10、87.3 tok/s） |
 | `qwen4-8gb-128k.ini` | 128K | 128K 对照（无 idxint8），decode ~79 |
 
+### Heretic v3 档（需引擎 2026-12-28.13+）
+
+| 文件 | 上下文 | 用途 |
+|---|---|---|
+| `qwen4-8gb-heretic3.ini` | 32K | Heretic v3 日常：chunk 128 + dflash2 7@0.6 |
+| `qwen4-8gb-heretic3-64k.ini` | 64K | Heretic v3 长文：chunk 1024 + qsa-indexer int8 |
+| `qwen4-8gb-heretic3-128k.ini` | 128K | Heretic v3 128K：chunk 1024 + qsa-indexer int8 |
+
 ## 扫描 / 对比档（被 `tools/jobs/` 引用）
 
 | 文件 | 说明 |
@@ -29,6 +37,7 @@ ini 文件直接抄进 `<engine_dir>\configs\`；相对路径（`models/...`）�
 max-context / kv-capacity   32768 或 131072
 kv-dtype                    int8
 expert-residency            host
+embedding-residency         host（Heretic v3 档：token 嵌入表放主机内存）
 expert-cpu-threads          12
 prefill-chunk               128（对话）/ 1024（长文）
 spec                        dflash2

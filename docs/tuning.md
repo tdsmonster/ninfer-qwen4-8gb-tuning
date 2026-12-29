@@ -107,6 +107,10 @@ IQ2_S 快 25% 但 ΔNLL 超了 +0.01 的绿线 → 只作为可选速度档（`q
 4. **模型对比 @128K**：**QUASAR IQ2_S** 最好——NLL 1.8153、4K 门 1.5310、needle 10/10、decode 87.3、还小 3 GiB；GSQ-RCO IQ2_S 最快 93.5 但 NLL 1.8918；Swift 只有 MTP，73.1 最慢。
 5. **思考开**：引擎默认 `enable_thinking=true`（88 tok/s 基准本身就是开思考：256 tok 里 171 是 reasoning）。128K needle 开思考 2/2 过（含关思考会挂的 B7），thinking 38–128 token（+1–2 s）。**max_tokens 要给够**（64 会被思考吃光）。
 
+### 4.10 另一条线：Heretic v3 追平原版
+
+社区去拒绝化微调版 Heretic v3 初测 128K decode 66.8（比原版慢 13–15%）。`--spec none` 下两者一样快 → 差距在 DFlash2 环节；瓶颈是显存专家缓存。**引擎 2026-12-28.13 + `embedding-residency = host`**（嵌入表挪到主机内存，专家缓存 1997 → 2864 MiB）后 128K decode 85.4（同引擎原版 76.6）。详见 [heretic-v3-speedup.md](heretic-v3-speedup.md)。
+
 ## 5. 真收益汇总
 
 | 杠杆 | 收益 | 代价 |

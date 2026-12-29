@@ -17,6 +17,7 @@
 | 128K 顶满 | 128,676 token（窗口的 98.2%） | prefill 46.2 s |
 | 128K 召回 | needle 10 题 × 2 套 seed | 推荐档 19/20；QUASAR 20/20 |
 | 128K 质量 | PPL 118,841 token | NLL 1.8756（IQ3_S 基线 1.8754） |
+| Heretic v3 · 128K decode | `configs/qwen4-8gb-heretic3-128k.ini`（引擎 2026-12-28.13） | 85.4 tok/s（同引擎原版 76.6）；见 [docs/heretic-v3-speedup.md](docs/heretic-v3-speedup.md) |
 
 完整数据见 [docs/results.md](docs/results.md)。
 

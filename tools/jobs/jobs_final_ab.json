@@ -1,0 +1,50 @@
+[
+ {
+  "name": "fab-v3-1",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-heretic3-128k.ini"
+  ],
+  "decodes": 3
+ },
+ {
+  "name": "fab-orig-1",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k-idxint8.ini"
+  ],
+  "decodes": 3
+ },
+ {
+  "name": "fab-v3-2",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-heretic3-128k.ini"
+  ],
+  "decodes": 3
+ },
+ {
+  "name": "fab-orig-2",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k-idxint8.ini"
+  ],
+  "decodes": 3
+ },
+ {
+  "name": "fab-v3-3",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-heretic3-128k.ini"
+  ],
+  "decodes": 3
+ },
+ {
+  "name": "fab-orig-3",
+  "args": [
+   "--config",
+   "configs\\qwen4-8gb-128k-idxint8.ini"
+  ],
+  "decodes": 3
+ }
+]
