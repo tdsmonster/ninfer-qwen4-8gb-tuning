@@ -201,3 +201,142 @@
 | 8 | 117.5 |
 
 4 路是拐点，8 路只在排队（部分 TTFT 20.6 s）。单流场景保持 `max-concurrency 1`。
+
+## 7. B8 新 knob 扫描（2026-12-31，heretic3 32K，3 prompt × 3 次中位）
+
+| job | 改动 | code | zh_chat | digits |
+|---|---|---:|---:|---:|
+| b8-base | 基线 | 112.4 | 72.4 | 186.6 |
+| b8-base-end | 基线（收尾重跑） | 119.6 | 79.9 | 206.3 |
+| b8-lookup8 | `--lookup-ngram 8` | 111.6 | 73.6 | 189.9 |
+| b8-ngrammmap | `--ngram-io mmap` | 121.2 | 80.8 | 201.6 |
+| b8-ngramram1024 | `--ngram-ram-mib 1024` | 121.9 | 78.8 | 197.3 |
+| b8-ngramram2048 | `--ngram-ram-mib 2048` | 122.8 | 78.9 | 200.7 |
+| b8-idxint8 | `--qsa-indexer-dtype int8`（32K） | 114.5 | 74.9 | 176.6 |
+| b8-rounds4 | `--decode-rounds-per-prefill 4` | 111.6 | 73.9 | 185.8 |
+| b8-kvfp8 | `--kv-dtype fp8` | 118.1 | 76.3 | 171.3 |
+
+- base 与 base-end 是同一配置却漂了 6–10%（112.4→119.6）→ 本轮所有差异都在噪声带内，无新杠杆。
+- `--kv-dtype fp8` 输出 sha 变了（3 条 prompt 全部）→ 有损，且 digits 掉 15%，弃。
+- `--lookup-ngram 8` 可启动、输出与基线一致（这几条 prompt 无抄写内容）；engine 日志另说 Qwen4 不支持 `--ngram-draft-tokens` 的 n-gram copy proposals。
+- `--draft-tokens 8 / 10` 被拒：`--spec dflash2 drafts 1 to 7 tokens a round`（dflash2 上限就是 7）。
+
+## 8. 引擎 12-31.2 升级测试（B9，2026-12-31）
+
+- 下载 `ninfer-windows-x64-cuda13.4-...-7ccbb645e3a2.7z`（829 MB），解到 D:\infer-all-2（models 走 junction）。
+- 新引擎拒绝 `--draft-min-p`：`requires Qwen3.8-Flash-Next or dense Qwen4 drafts or a DSpine drafter of Gemma 4, Flint, DeepSeek-V4.1 or Inkling 2` → 用去掉该行的配置 `qwen4-8gb-heretic3-nomp.ini`。
+- 新旧交替 2 轮（同 config、同 prompt）：
+
+| 引擎 | 轮 | code | zh_chat | digits |
+|---|---|---:|---:|---:|
+| 12-28.13（现役） | A | 114.0 | 74.4 | 179.7 |
+| 12-28.13（现役） | B | 110.8 | 73.5 | 183.5 |
+| 12-31.2（新） | A | 89.3 | 70.3 | 177.3 |
+| 12-31.2（新） | B | 96.7 | 70.9 | 173.1 |
+
+结论：新版对 Qwen4 dflash2 反而慢 15–20% → **不升级**，留在 12-28.13。
+
+副作用与处理：新引擎把 `%LOCALAPPDATA%\ninfer\device-profiles.json` 写成 schema v3，旧引擎只读 v2 →
+启动时 Warning "schema_version 3, this build reads only version 2" 并重新校准（约 7 分钟），且无法写回（文件已是 v3）。
+处理：把 v3 文件改名为 `device-profiles.schema3.bak.json`，重启让旧引擎重新校准并写回 v2。**测试新引擎前先备份该文件。**
+
+## 9. B10 128K 新旋钮（2026-12-31，heretic3-128k，118,864 token，每 job 1 冷 prefill + 3 decode）
+
+| job | ttft s | decode tok/s | 中位 |
+|---|---:|---|---:|
+| b10-128k-base | 46.088 | 74.4 / 88.8 / 85.8 | 85.8 |
+| b10-128k-lookup8 | 45.927 | 81.2 / 84.9 / 90.5 | 84.9 |
+| b10-128k-ngramram2048 | 45.439 | 79.9 / 96.5 / 99.0 | 96.5 |
+| b10-128k-ngrammmap | 40.258 | 78.3 / 93.6 / 93.3 | 93.3 |
+| b10-128k-rounds4 | 44.711 | 74.6 / 85.3 / 86.4 | 85.3 |
+| b10-128k-base-end | 45.203 | 78.5 / 88.4 / 90.1 | 88.4 |
+| b10b-128k-base | 45.472 | 73.2 / 88.9 / 88.5 | 88.5 |
+| b10b-128k-ram2048 | 45.214 | 75.3 / 93.6 / 97.7 | 93.6 |
+| b10b-128k-mmap | 40.498 | 76.0 / 97.5 / 94.5 | 94.5 |
+| b10b-128k-ram2048mmap | 40.394 | 77.2 / 98.9 / 93.0 | 93.0 |
+| b10b-128k-ram4096 | — | 启动失败：`bad allocation`（RAM 不够） | — |
+| b10b-128k-base-end | 45.362 | 82.8 / 83.3 / 85.2 | 83.3 |
+| b10c-128k-base | 45.22 | 77.2 / 85.7 / 84.8 | 84.8 |
+| b10c-128k-mmap | 40.209 | 76.0 / 96.0 / 94.7 | 94.7 |
+| b10c-128k-base | 44.301 | 80.4 / 86.7 / 83.7 | 83.7 |
+| b10c-128k-mmap | 40.025 | 75.6 / 97.2 / 95.0 | 95.0 |
+| b10d-128k-config-mmap | 40.138 | 72.4 / 97.2 / 96.2 | 96.2 |
+
+汇总（中位 of job 中位）：
+
+- **base 6 job**：decode **85.3**（83.3–88.5），ttft **45.3 s**（44.3–46.1）
+- **`--ngram-io mmap` 5 job**（4 次 CLI + 1 次 ini 配置）：decode **94.7**（93.3–96.2），ttft **40.2 s**（40.0–40.5）
+  → decode **+11%**，prefill **−11%**
+- `--ngram-ram-mib 2048` 2 job：93.6 / 96.5（≈ 同 mmap，但 prefill 不变）；`ram2048+mmap` 93.0（不叠加）；`ram 4096` 启动失败
+- `--lookup-ngram 8` 84.9、`--decode-rounds-per-prefill 4` 85.3 → 无变化
+- 已落盘：`configs/qwen4-8gb-heretic3-128k.ini` 加 `ngram-io = mmap`（已同步 D:\ninfer-all\configs，重启后 /v1/models 200；配置生效的 b10d 复测 96.2）
+- 32K 时 ngrammmap 无变化（§7），所以只改 128K 配置
+
+## 10. 多路并发 C 系列（2026-12-31，heretic3 32K，code prompt 121 tok，512 out）
+
+c1 并发扩展（`conc_runner.py`，每 job 起服务、warming、n 路同时发）：
+
+| 配置 | n | 每路 decode | wall 聚合 | 稳态聚合 |
+|---|---:|---:|---:|---:|
+| mc1（基线） | 1 | 114.6 | 113.0 | 114.6 |
+| mc2 + kv 65536 | 2 | 57.6 | 114.1 | 115.2 |
+| mc2 + kv 65536 + chunk 1024 | 2 | 47.7 | 93.8 | — |
+| mc4 + kv 131072 | 4 | 44.9 | 176.5 | 179.6 |
+| mc4 + kv 131072 + chunk 1024 | 4 | 36.8 | 145.5 | — |
+| mc8 + kv 262144 | 8 | 35.0 | 209.1 | 280.0 |
+
+c2 单路检查：mc4 配置下 n=1 → 113.4；mc8 配置下 n=1 → 118.2（与基线 114.6 相当，单路不降）；
+mc4 配置下 n=2 → 58.7×2 = 117.4（2 路仍不涨）。
+
+c3 128K 并发（128k 配置 + mc2 + kv 262144，p120k prompt 118,864 tok，256 out）：
+- n=1：TTFT 46.3 s，decode 72.5（冷 prefill 请求）
+- n=2：req#3 TTFT 51.0 s / decode 17.9；req#2 TTFT 99.4 s / decode 80.3；wall 102.6 s（两次单跑 49.8×2=99.6）
+- context cache 能 pin 的只剩 216 MiB（"7.79 GiB ... could not be pinned"）
+- → 128K 并发无收益，保持 max-concurrency 1
+
+结论与落盘：
+- 32K 侧把 4 路并发开出来：`configs/qwen4-8gb-heretic3.ini` 改 `max-concurrency = 4`、`kv-capacity = 131072`（已同步 D:\ninfer-all\configs）
+- 4 路 → 聚合 176–180（1.57×），每路 45；8 路 → 聚合 280（2.44×），每路 35（需 kv 262144）
+- 2 路不涨是引擎现状（dflash2 接受率没掉 44.9–50.8%，不是投机的问题）；chunk 1024 在并发下更差，维持 128
+- 128K 配置保持 max-concurrency 1
+
+### 10.1 64K 双路并发（c4，2026-12-31，heretic3-64k，p60k=59,528 tok，256 out）
+
+| job | n | decode | TTFT | wall |
+|---|---:|---|---|---|
+| c4-64k-mc1-n1（基线 config） | 1 | 62.0 | 22.0 s | 26.1 s |
+| c4-64k-mc2-n1（mc2 + kv 131072） | 1 | 62.6 | 23.2 s | 27.2 s |
+| c4-64k-mc2-n2 | 2 | 35.5 / 35.2 | 24.7 s | 32.1 s |
+
+- 双路聚合 decode 70.7（1.13×）；两条各 256 token 并发 32.1 s，串行要 52.2 s（**wall 1.63×**）
+- prefill 吞吐：单 2.72k tok/s → 双路 4.8k tok/s（1.77×，两道 prefill 并行分摊 GPU）
+- dflash2 接受率 64K 下只有 20.5–21.0%（32K 是 44.9–50.8%）
+- 内存：context cache pinned 2.14 GiB（mc1）→ 1.50 GiB（mc2）
+- 已改 `configs/qwen4-8gb-heretic3-64k.ini`：max-concurrency 2、kv-capacity 131072
+
+### 10.2 64K 单路 heretic3 vs 原版（c5/c6/c7，p60k，256 out）
+
+| job | cold | warm 1 | warm 2 |
+|---|---:|---:|---:|
+| c7-her3-64k | 64.9 | 70.6 | 71.2 |
+| c7-orig-64k | 71.1 | 77.2 | 77.4 |
+| c7-her3-64k-mmap | 62.9 | 72.6 | 75.0 |
+| c7-orig-64k-mmap | 65.6 | 83.6 | 83.6 |
+
+- 冷单次（c5）：原版 73.6 / v3 65.8；加 mmap（c6）原版 65.0 / v3 62.6 —— 单次冷 decode 波动大（62–74）
+- `dflash2 accepted`：原版 139/595（23.4%）vs v3 134/637（21.0%）→ 速度差主要来自接受率
+- 结论：**64K 单路原版比 v3 快约 10–12%**（mmap 下 83.6 vs 73.8；无 mmap 77.3 vs 70.9）
+- mmap 在 64K 两边都有收益（v3 +4%，原版 +8%）→ 64K 配置也已加 `ngram-io = mmap`
+- 128K 档相反：同引擎 A/B v3 85.4 vs 原版 76.6（v3 +11.5%）；v3+mmap 94.7
+
+### 10.3 128K heretic3 vs 原版（c8，k128_runner2，p120k=118,864 tok，3 次暖 decode）
+
+| job | 冷 TTFT (s) | decode 样本 | 中位 |
+|---|---:|---|---:|
+| c8-her3-128k（配置含 mmap） | 38.96 | 73.6 / 97.6 / 97.1 | **97.1** |
+| c8-orig-128k（原版 + idx int8 + emb host） | 45.21 | 75.8 / 84.7 / 83.8 | 83.8 |
+| c8-orig-128k-mmap（+ ngram-io mmap） | 40.61 | 75.0 / 91.8 / 92.4 | 91.8 |
+
+- 128K：v3+mmap 97.1 > 原版+mmap 91.8（+5.8%）> 原版无 mmap 83.8（+15.9%）
+- mmap 对原版同样有效（+9.5%），但 v3 仍领先
+- 对照 64K：原版 83.6 > v3 73.8（§10.2）→ 两个档位胜者相反
