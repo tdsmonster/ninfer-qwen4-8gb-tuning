@@ -111,6 +111,8 @@
 
 ### 4.3 128K PPL（单窗口 `--context 131072 --stride 65536`，118,841 tok，wikipedia_en）
 
+> **更正（2026-12-31 晚）：QUASAR IQ2_S 不当质量档用。** 它是 QUASAR-QAT 的量化感知训练专化件，PPL 和 needle 数字不能当作质量提升：NInfer 文档对 BF16 算 KL（106 条模型自己写的回答，145,149 token）QUASAR IQ2_S 是 0.1424 / 首 token 一致 88.8%，比 GSQ-RCO IQ3_S（0.0816 / 92.3%）差，也不如 UD-IQ2_M（0.0932）和 OrbitQuant 3bit（0.0699）；AIME 2025 65.8% vs BF16 75.0%。PPL 更低的原因是训练把分布往这些考核文本上挪了。下面的表只作研究记录，默认仍用 IQ3_S / heretic v3。
+
 | 变体 | mean_nll | Δ |
 |---|---:|---:|
 | IQ3_S int8 基线 | 1.875447 | — |
@@ -120,7 +122,7 @@
 | Swift IQ3_XXS | 1.875344 | −0.00010 |
 | IQ3_XXS-Uncensored | 1.888045 | +0.01260 |
 | GSQ-RCO IQ2_S | 1.891791 | +0.01634 |
-| **QUASAR IQ2_S** | **1.815277** | **−0.06017** |
+| QUASAR IQ2_S † | 1.815277 | −0.06017 |
 
 ### 4.4 4K 质量门（130,855 tok 稳门）
 
@@ -128,7 +130,7 @@
 |---|---:|---:|
 | IQ3_S | 1.565831 | — |
 | IQ3_S + idx int8 | 1.564843 | −0.00099 |
-| QUASAR IQ2_S | **1.531040** | **−0.03479** |
+| QUASAR IQ2_S † | 1.531040 | −0.03479 |
 | Swift IQ3_XXS | 1.572649 | +0.00682 |
 | IQ3_XXS-Uncensored | 1.581979 | +0.01615 |
 | GSQ-RCO IQ2_S | 1.591480 | +0.02565 |
@@ -141,10 +143,10 @@
 | IQ3_XXS-U | 9/10 | multicode-one-B7 → 4HGC-MPD5 |
 | GSQ-RCO IQ2_S | 9/10 | multicode-one-B7 → 4HGC-MPD5 |
 | Swift IQ3_XXS | 9/10 | multicode-one-B7 → 4HGC-MPD5 |
-| QUASAR IQ2_S | **10/10** | — |
+| QUASAR IQ2_S † | 10/10 | — |
 | IQ3_S + idx int8 | 9/10 | multicode-one-B7 → 4HGC-MPD5 |
 | data2（seed 777）IQ3_S + idx int8 | **10/10** | — |
-| data2 QUASAR IQ2_S | **10/10** | — |
+| data2 QUASAR IQ2_S † | 10/10 | — |
 
 `multicode-one-B7` 问 Reference list B 第 7 项（正确 NE52-TVBQ），4 个模型都答第 5 项——是数序号的硬题，8K/30K 也一样错。128K prompt_tokens 118,914–119,144。
 
@@ -164,9 +166,10 @@
 | IQ3_XXS-Uncensored | 16.10 GiB | dflash2 | 39.97 | 74.1 | 1.888045 | 1.581979 | 9/10 |
 | GSQ-RCO IQ2_S | 13.94 GiB | dflash2 | 36.66 | **93.5** | 1.891791 | 1.591480 | 9/10 |
 | Swift IQ3_XXS | 17.04 GiB | mtp 7@0.6 | 46.15 | 73.1 | 1.875344 | 1.572649 | 9/10 |
-| **QUASAR IQ2_S** | **13.93 GiB** | dflash2 | 39.66 | 87.3 | **1.815277** | **1.531040** | **10/10** |
+| QUASAR IQ2_S † | 13.93 GiB | dflash2 | 39.66 | 87.3 | 1.815277 | 1.531040 | 10/10 |
 
 注：k4–k6 计时时有 scp 在跑，±5% 内的差别不作结论。
+† QUASAR IQ2_S 的 NLL/needle 是 QAT 专化结果，不构成质量优势（见 §4.3 更正），不采用为默认。
 
 ### 4.8 思考开（128K）
 

@@ -44,7 +44,7 @@ ninfer-serve.exe --version   →  ninfer-serve 2026-12-27.9+b250172
 |---|---:|---|
 | `Qwen4-35B-A3B-GSQ-RCO-IQ3_S-ninfer-v3.ninfer` | 18,232,594,688 | 主模型（32K 与 128K 默认） |
 | `Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer` | 11,520,262,144 | ngram 表（当默认档） |
-| `Qwen4-35B-A3B-QUASAR-IQ2_S-ninfer-v3.ninfer` | 14,957,195,520 | 128K 质量优先档（QAT，更小、NLL 更低） |
+| `Qwen4-35B-A3B-QUASAR-IQ2_S-ninfer-v3.ninfer` | 14,957,195,520 | 研究档：QAT 专化件，不作质量档（见 results.md §4.3 更正） |
 | `Qwen4-35B-A3B-GSQ-RCO-IQ2_S-ninfer-v3.ninfer` | 14,969,385,216 | 32K 速度版（+25% decode，ΔNLL +0.026） |
 | `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-Uncensored-ninfer-v3.ninfer` | 17,282,912,512 | 对比档 |
 | `Swift-Qwen4-35B-A3B-IQ3_XXS-ninferall-v3.ninfer` | 18,298,357,504 | 对比档（只有 MTP，没有 DFlash2） |
@@ -105,7 +105,7 @@ D:\ninfer-all\
 | `qwen4-8gb-final-long.ini` | 长 prompt 的 32K 档（chunk 1024） |
 | `qwen4-8gb-final-iq2s.ini` | 32K 速度档（IQ2_S；+25% decode，稳门 ΔNLL +0.0256） |
 | `qwen4-8gb-128k-idxint8.ini` | **128K 推荐**（= 128K 基础 + `qsa-indexer-dtype int8`） |
-| `qwen4-8gb-128k-quasar.ini` | 128K 质量优先（QUASAR IQ2_S：NLL 1.8153、needle 10/10、87.3 tok/s） |
+| `qwen4-8gb-128k-quasar.ini` | 128K 研究档（QUASAR IQ2_S 为 QAT 专化件，不作质量推荐；见 results.md §4.3 更正） |
 | `qwen4-8gb-128k.ini` | 128K 对照（无 idx int8） |
 | `qwen4-8gb-a.ini` | B1 扫描的起点（无 spec、no-prefix-reuse） |
 | 其余 `qwen4-8gb-{iq2s,xxsu,q8t}.ini`、`qwen4-8gb-128k-{iq2s,xxsu,swift}.ini`、`qwen4-8gb-a-prefix.ini` | 扫描/对比档，被 `tools/jobs/` 引用 |

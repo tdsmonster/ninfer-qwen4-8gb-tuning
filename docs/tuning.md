@@ -104,7 +104,7 @@ IQ2_S 快 25% 但 ΔNLL 超了 +0.01 的绿线 → 只作为可选速度档（`q
 1. **容量**：`max-context / kv-capacity 131072`，`kv-dtype int8`。needle prompt（118,914–119,137 token）都能进能答；**128,676 token（窗口 98.2%）prefill 46.2 s 成功**。冷 prefill 118,864 token = **42.85–43.92 s**（≈2.76k tok/s）；热前缀 TTFT 0.09–0.14 s。
 2. **decode @128K**：IQ3_S 基线 78.0–80.8 → **`--qsa-indexer-dtype int8` → 87.7（+9.5%）**，128K NLL 只 +0.00013 → 采用；impl 见 `qwen4-8gb-128k-idxint8.ini`。idx bf16 81.6、rk4v4 79.0、kv-resident 16k/64k 78.1/71.0 都不赢。
 3. **质量**：128K NLL 1.8756 vs 1.8754（无差）；needle 9/10（挂在「数序号」题 `multicode-one-B7`，8K/30K 也挂同一题）；换 seed 的 data2 10/10 → 128K 召回本身没掉。
-4. **模型对比 @128K**：**QUASAR IQ2_S** 最好——NLL 1.8153、4K 门 1.5310、needle 10/10、decode 87.3、还小 3 GiB；GSQ-RCO IQ2_S 最快 93.5 但 NLL 1.8918；Swift 只有 MTP，73.1 最慢。
+4. **模型对比 @128K**：GSQ-RCO IQ2_S 最快 93.5 但 NLL 1.8918（+0.016）；Swift 只有 MTP，73.1。QUASAR IQ2_S 的 NLL/needle 看起来最好（1.8153、10/10），但它是 QAT 专化件，KL 对 BF16 是 0.1424（IQ3_S 0.0816）、AIME 2025 65.8% vs BF16 75.0%——**不当质量档用**（详见 [results.md](results.md) §4.3 更正）。默认仍是 IQ3_S / heretic v3。
 5. **思考开**：引擎默认 `enable_thinking=true`（88 tok/s 基准本身就是开思考：256 tok 里 171 是 reasoning）。128K needle 开思考 2/2 过（含关思考会挂的 B7），thinking 38–128 token（+1–2 s）。**max_tokens 要给够**（64 会被思考吃光）。
 
 ### 4.10 另一条线：Heretic v3 追平原版
@@ -119,7 +119,7 @@ IQ2_S 快 25% 但 ΔNLL 超了 +0.01 的绿线 → 只作为可选速度档（`q
 | prefill-chunk 128 | decode +13% | 长 prompt prefill 慢 ~15× |
 | prefix 复用（默认开） | 重复前缀 TTFT 0.8 → 0.05 s | 冷/热输出 sha 不同 |
 | qsa-indexer-dtype int8（128K） | decode +9.5% | NLL +0.00013 |
-| QUASAR IQ2_S（128K） | NLL −0.060、小 3 GiB、needle 10/10 | decode 87.3（持平） |
+| QUASAR IQ2_S（128K） | ~~NLL −0.060、小 3 GiB、needle 10/10~~ 已更正：QAT 专化，不作质量档 | 不采用 |
 | IQ2_S（32K 可选） | decode +25% | ΔNLL +0.0256 |
 
 ## 6. 局限

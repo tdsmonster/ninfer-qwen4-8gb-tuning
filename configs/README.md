@@ -11,7 +11,7 @@ ini 文件直接抄进 `<engine_dir>\configs\`；相对路径（`models/...`）�
 | `qwen4-8gb-final-long.ini` | 32K | 长 prompt：chunk 1024（prefill ~3.4k tok/s） |
 | `qwen4-8gb-final-iq2s.ini` | 32K | 速度档：IQ2_S 模型，+25% decode，稳门 ΔNLL +0.0256 |
 | `qwen4-8gb-128k-idxint8.ini` | 128K | **128K 推荐**：`qsa-indexer-dtype = int8`，decode 87.7 |
-| `qwen4-8gb-128k-quasar.ini` | 128K | 质量优先：QUASAR IQ2_S（NLL 1.8153、needle 10/10、87.3 tok/s） |
+| `qwen4-8gb-128k-quasar.ini` | 128K | 研究档：QUASAR IQ2_S 是 QAT 专化件，不作质量推荐（见 docs/results.md §4.3 更正） |
 | `qwen4-8gb-128k.ini` | 128K | 128K 对照（无 idxint8），decode ~79 |
 
 ### Heretic v3 档（需引擎 2026-12-28.13+）

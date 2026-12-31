@@ -15,7 +15,7 @@
 | 32K 日常 · 热（前缀命中） | 同上 | 126.4 / 81.6 / 194.4 tok/s |
 | 128K 上下文 · decode @118.9K | `configs/qwen4-8gb-128k-idxint8.ini` | 87.7 tok/s；冷 prefill 118,864 token 约 43 s |
 | 128K 顶满 | 128,676 token（窗口的 98.2%） | prefill 46.2 s |
-| 128K 召回 | needle 10 题 × 2 套 seed | 推荐档 19/20；QUASAR 20/20 |
+| 128K 召回 | needle 10 题 × 2 套 seed | 推荐档 19/20（另测 QUASAR 20/20，QAT 专化，不作质量依据） |
 | 128K 质量 | PPL 118,841 token | NLL 1.8756（IQ3_S 基线 1.8754） |
 | Heretic v3 · 128K decode | `configs/qwen4-8gb-heretic3-128k.ini`（引擎 2026-12-28.13） | 85.4 tok/s（同引擎原版 76.6）；见 [docs/heretic-v3-speedup.md](docs/heretic-v3-speedup.md) |
 
@@ -36,7 +36,7 @@
 ## 仓库内容
 
 ```
-configs/    ini 配置（32K 日常 / 长 prompt / 128K / QUASAR / 对比档）
+configs/    ini 配置（32K 日常 / 长 prompt / 128K / 研究档 / 对比档）
 scripts/    Windows 启动 bat（对应 configs/）
 tools/      测速、扫描、PPL、长上下文（needle）测试脚本；jobs 与 prompts
 docs/       部署方案、调优思路、结果数据、换设备指南
