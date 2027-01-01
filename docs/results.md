@@ -357,3 +357,33 @@ c3 128K 并发（128k 配置 + mc2 + kv 262144，p120k prompt 118,864 tok，256 
   - 冷 prefill TTFT **40.7 s**；decode 71.4 / 93.8 / 90.5，中位 **90.5**
   - 对照：c8（12-31）38.96 s / 73.6-97.6-97.1（中位 97.1）；B10 mmap 40.2 s / 中位 94.7 → 低 4–7%，在噪声内。
 - 服务状态：128K 配置在跑（pid 26936，~12.8 GB 内存，GPU 7350/8151 MiB，free RAM 2.5 GB）；Mac 18081 隧道与 18082 guard 的 `/health` 都是 200。
+
+## 12. 2027-01-02 第二轮：128K/64K 新旋钮（ram-hot / fast-prefill-kernel / chunk 2048）
+
+同一天 06:2x–06:4x，服务停止后由 `k128_runner2.py` / `conc_runner.py` 起服务测；同一批里带 base 做同批基线。
+
+### 12.1 128K（p120k = 118,864 tok，1 冷 prefill + 3×256 decode）
+
+| 配置 | 冷 prefill TTFT | decode 三次 | 中位 | 备注 |
+|---|---|---|---|---|
+| base（128k.ini） | 40.38 s | 73.5 / 96.1 / 98.1 | 96.1 | 同批基线 |
+| `--fast-prefill-kernel` | 38.34 s (−5.1%) | 74.4 / 101.7 / 97.9 | 97.9 | TTFT 小降，decode 噪声内 |
+| `--prefill-chunk 2048` | 35.76 s (−11.4%) | 64.2 / 82.7 / 80.6 | 80.6 | decode −16%，不采用 |
+| `--ngram-residency ram-hot`（无 profile） | 启动失败 | — | — | `needs a profile in the table artifact or --ngram-hot-profile PATH`：Qwen4 表里没有内嵌 hot profile |
+| ram-hot 512 + p120k profile | **33.64 s (−16.7%)** | 72.9 / 96.7 / 96.4 | 96.4 | decode 不变，TTFT 大降 |
+| ram-hot 512 + profile + fast-prefill-kernel | 33.57 s (−16.9%) | 71.9 / 98.6 / 95.5 | 95.5 | 与上一条相同，fpk 不叠加 |
+
+- profile 生成：`ninfer-ngram-profile.exe <主模型> --out cache\qwen4-p120k.hot bench\prompts_long\p120k.txt`（1.1 s）：118,842 token → 1,901,472 次行读、1,195,564 个不同行 → 4.78 MB 文件（1.2M 行 × 72 B ≈ 86 MB）。
+- `--evaluate`（profile 来自 p120k）：p120k 100% 命中、p60k 100%（同一篇 wiki 前缀）、zh_chat 6.6%、code 9.6%；同样预算下 OS page cache 理论最高只到 59.4%（p120k，1 GiB）。
+- 注意：`--ngram-hot-profile` 给绝对路径（`D:\infer-all\cache\...`）引擎报 `cannot open the hot-row profile`，相对路径（`cache\qwen4-p120k.hot`，cwd = D:\infer-all）可以 —— 引擎路径处理的问题，配置文件里用相对路径。
+- 结论：ram-hot 是**只加速长 prompt prefill**的选项（−17%），对 decode 无影响；profile 是「按语料选行」，跨语料基本不命中（zh_chat 6.6%），对 novel-bot 这类短 prompt 无意义（短 prompt 页缓存本来就 100% 命中）。对 128K 档可作为可选低 TTFT 配置。
+
+### 12.2 64K（p60k = 59,528 tok，conc_runner n=1 rounds=3，max_tokens 256）
+
+| 配置 | round0 wall（含冷 prefill） | round1 / round2 decode | 中位 |
+|---|---|---|---|
+| base（64k.ini） | 24.8 s | 77.4 / 75.0 | 75.0 |
+| ram-hot 512 + p120k profile | 21.6 s | 77.7 / 76.6 | 76.6 |
+| 上一条 + fast-prefill-kernel | 21.4 s | 76.3 / 77.1 | 76.3 |
+
+- 冷 prefill 约 −13%，decode 噪声内（+2%）。
