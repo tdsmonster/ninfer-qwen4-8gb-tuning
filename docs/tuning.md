@@ -16,6 +16,7 @@
 - 每个配置独立起服务：`sweep_runner.py` 走 `ready → warmup → 9 请求 → 杀进程 → 写 JSON`。
 - **扫描期间禁止任何后台网络/磁盘任务**：我们在 B3 后半段一边传 IQ2_S 一边测，掉了 10–20%，之后全部静默复测（B4 起波动 ±2%）。
 - 每个数字必须带条件：冷/热（prefix 是否命中）、上下文长度、`no-prefix-reuse` 与否。
+- **2027-01-02 起停用 32K 三题 bench**：日常复测只跑 **128K**（`k128_runner2.py`，p120k = 118,864 token，冷 prefill + 3 次 256-token decode）和 **64K**（`conc_runner.py` + `jobs_c7.json` 式配置，p60k = 59,528 token，`n:1, rounds:3, max_tokens:256`）；32K 数据只作历史参考（results.md §1、§7–§9）。
 
 ## 3. 质量门
 

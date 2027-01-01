@@ -49,7 +49,7 @@
 ## prompts 与长 prompt
 
 - `prompts/code.md`、`zh_chat.md`、`digits.md`：固定 3 个基准 prompt（512 token 左右）
-- `prompts_long/p4k|p8k|p16k|p30k|p120k|p130k.txt`：英文维基文本的前缀（token 数如名字；p120k = 118,864 token，p130k = 128,676 token）
+- `prompts_long/p4k|p8k|p16k|p30k|p60k|p120k|p130k.txt`：英文维基文本的前缀（token 数如名字；p60k = 59,528 token，p120k = 118,864 token，p130k = 128,676 token）
 - `longctx/base/p120k.txt`：needle 测试的 haystack 原文（与 p120k.txt 相同）
 
 ## 注意

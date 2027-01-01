@@ -4,6 +4,8 @@
 引擎：`ninfer-serve 2026-12-27.9+b250172`（iamwavecut/ninfer-all）
 除非特别注明：greedy（`temperature=0`），三个固定 prompt（code / zh_chat / digits），max_tokens 512，n≥3 取中位。
 
+> **2027-01-02 起：日常复测只跑 128K / 64K（p120k / p60k），32K 三题 bench 停用**（见 [tuning.md](tuning.md) §2）；下文 §1、§7–§9 的 32K 数字只作历史参考。
+
 ## 1. 32K 主结果
 
 | 配置 | code | zh_chat | digits |
