@@ -343,3 +343,15 @@ c3 128K 并发（128k 配置 + mc2 + kv 262144，p120k prompt 118,864 tok，256 
 - 128K：v3+mmap 97.1 > 原版+mmap 91.8（+5.8%）> 原版无 mmap 83.8（+15.9%）
 - mmap 对原版同样有效（+9.5%），但 v3 仍领先
 - 对照 64K：原版 83.6 > v3 73.8（§10.2）→ 两个档位胜者相反
+
+## 11. 2027-01-02 复测（清理后台后，焕16）
+
+- 背景：焕16 在 2027-01-01 21:37 重启后 Qwen4Serve 没起（任务无触发器，状态 Ready），05:52 用 `schtasks /Run /TN Qwen4Serve` 拉起（128K heretic3 配置）。
+- 清理：结束 msedge×11、msedgewebview2×12、QQ×4、Weixin×1、WeChatAppEx×3、delta_force_launcher×1、ACE-Tray×1、NVIDIA Overlay×5、lghub×3、lghub_agent×1、DeltaForce browser×5，工作集合计约 4.7 GB；空闲内存 15.9 → 18.3 GB（NVIDIA Overlay 和 msedgewebview2 随后自动重生，未再杀）。GameViewer（UU 远程）、Tailscale、Firebat 控制中心、Sunshine 保留。
+- 32K（`qwen4-8gb-heretic3.ini`，sweep_runner，3 prompt × 3 次，512 tokens，中位）：
+  - code **113.8**（101.5 / 113.8 / 115.0）、zh_chat **76.9**（69.1 / 76.9 / 77.9）、digits **182.6**（167.6 / 182.6 / 184.8）
+  - 对照：B8 base 112.4/72.4/186.6，B8 base-end 119.6/79.9/206.3，B9 现役 A 114.0/74.4/179.7、B 110.8/73.5/183.5 → 在历史噪声带内，无退化。
+- 128K（`qwen4-8gb-heretic3-128k.ini`，k128_runner2，p120k = 118,864 tok，3 次 256-token decode）：
+  - 冷 prefill TTFT **40.7 s**；decode 71.4 / 93.8 / 90.5，中位 **90.5**
+  - 对照：c8（12-31）38.96 s / 73.6-97.6-97.1（中位 97.1）；B10 mmap 40.2 s / 中位 94.7 → 低 4–7%，在噪声内。
+- 服务状态：128K 配置在跑（pid 26936，~12.8 GB 内存，GPU 7350/8151 MiB，free RAM 2.5 GB）；Mac 18081 隧道与 18082 guard 的 `/health` 都是 200。
