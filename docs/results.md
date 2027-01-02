@@ -387,3 +387,19 @@ c3 128K 并发（128k 配置 + mc2 + kv 262144，p120k prompt 118,864 tok，256 
 | 上一条 + fast-prefill-kernel | 21.4 s | 76.3 / 77.1 | 76.3 |
 
 - 冷 prefill 约 −13%，decode 噪声内（+2%）。
+
+## 13. 2027-01-02 HAGS 开关 A/B（128K 基线，焕16）
+
+上午改了 HwSchMode（HAGS 2→1）后重启，机器 7 小时没回网、13:43 手动开机；开机后 HwSchMode=1 状态下补测 128K 基线（`qwen4-8gb-heretic3-128k.ini`，k128_runner2，p120k = 118,864 tok，1 冷 prefill + 3×256 decode）。
+
+| 配置（job） | 冷 prefill TTFT | decode 三次 | 中位 |
+|---|---:|---|---:|
+| HAGS off q0102e | 44.26 s | 84.5 / 96.9 / 100.1 | 96.9 |
+| HAGS off q0102f | 39.37 s | 76.8 / 100.4 / 101.7 | 100.4 |
+| HAGS off q0102g | 38.12 s | 75.2 / 99.1 / 99.1 | 99.1 |
+| HAGS on 历史同配置（c8 / §11 / §12 base） | 38.96 / 40.7 / 40.38 s | 中位 97.1 / 90.5 / 96.1 | 96.1（中位） |
+
+- HAGS off 三次中位：TTFT 39.37 s、decode 99.1；HAGS on 历史中位：40.38 s、96.1 → TTFT −2.5%、decode +3.1%，在历史噪声带内
+- 引擎日志确认：`hardware-accelerated GPU scheduling off`（q0102e/f/g）vs `on`（q0102b）
+- 结论：**关 HAGS 没有可测收益**，没到「更差」的阈值 → 不回滚（HwSchMode 保持 1）
+- 测完已 `schtasks /Run /TN Qwen4Serve` 恢复 128K 服务（pid 14472，13.3 GB RAM；Mac 18081/18082 health 200）
